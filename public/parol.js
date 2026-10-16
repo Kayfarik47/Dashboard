@@ -1,0 +1,7 @@
+'use strict';
+const $=s=>document.querySelector(s);
+let session=null;
+async function api(url,opt={}){const r=await fetch(url,{credentials:'same-origin',...opt,headers:{'content-type':'application/json',...(opt.headers||{})}});let d={};try{d=await r.json()}catch{}if(r.status===401){location.href='/';throw Error('LOGIN')}if(!r.ok)throw Error(d.error||'Xatolik');return d}
+function destination(role){return ['ttb','shtb','institution','op','oshp'].includes(role)?'/kabinet.html':'/'}
+$('#form').onsubmit=async e=>{e.preventDefault();$('#error').textContent='';const f=e.currentTarget;const fd=Object.fromEntries(new FormData(f));if(fd.newPassword!==fd.confirmPassword){$('#error').textContent='Yangi parollar bir xil emas.';return}const b=f.querySelector('button');b.disabled=true;try{await api('/api/change-password',{method:'POST',body:JSON.stringify({currentPassword:fd.currentPassword,newPassword:fd.newPassword})});location.href=destination(session.role)}catch(err){$('#error').textContent=err.message}finally{b.disabled=false}};
+(async()=>{try{const s=await api('/api/session');if(!s.authenticated){location.href='/';return}session=s.user;$('#who').textContent=`${session.displayName||session.username} · ${session.roleLabel}`;if(session.mustChangePassword)$('#lead').textContent='Administrator bergan vaqtinchalik parolni yangi shaxsiy parolga almashtiring.';$('#back').href=destination(session.role)}catch(e){$('#error').textContent=e.message}})();

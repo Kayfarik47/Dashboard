@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#020a20">
+<meta name="robots" content="noindex,nofollow">
+<title>Buxoro SSB — Rahbariyat paneli</title>
+<link rel="stylesheet" href="/rahbariyat/assets/xarita3d.css">
+</head>
+<body>
+<header class="top" id="top">
+  <a class="back" id="back" href="/" aria-label="Panelga qaytish">← <span class="lng">Panelga qaytish</span><span class="sht">Panel</span></a>
+  <div class="ttl"><h1>BUXORO VILOYATI SOG‘LIQNI SAQLASH<span> · RAHBARIYAT BOSHQARUV PANELI</span></h1><i></i></div>
+  <div class="ctl">
+    <label class="mo"><span>Hisobot oyi</span><select id="month" aria-label="Hisobot oyi"></select></label>
+    <input id="search" type="search" placeholder="Muassasa qidirish…" aria-label="Muassasa qidirish" autocomplete="off">
+    <button id="refresh" class="ib" type="button" title="Yangilash" aria-label="Ma’lumotlarni yangilash" data-ic="refresh"></button>
+  </div>
+</header>
+
+<section id="band" class="band" aria-label="Asosiy ko‘rsatkichlar"></section>
+<nav id="crumbs" class="crumbs" aria-label="Joylashuv"></nav>
+<div class="tools" id="tools">
+  <button id="bRes" type="button" title="Umumiy ko‘rinish (Esc)" aria-label="Umumiy ko‘rinish" data-ic="home"></button>
+  <button id="bRot" type="button" title="Xaritani aylantirish" aria-label="Xaritani aylantirish" aria-pressed="false" data-ic="rot"></button>
+  <button id="bTour" type="button" title="Avto-ko‘rik: hududlarni navbatma-navbat ko‘rsatish" aria-label="Avto-ko‘rik" aria-pressed="false" data-ic="play"></button>
+  <button id="bFull" type="button" title="To‘liq ekran" aria-label="To‘liq ekran" data-ic="full"></button>
+</div>
+
+<div id="sheet" class="sheet">
+  <div class="tabs" id="tabs" role="tablist" aria-label="Panel bo‘limi">
+    <button type="button" role="tab" data-act="tab" data-v="L">Holat</button>
+    <button type="button" role="tab" data-act="tab" data-v="R">Monitoring</button>
+    <button type="button" id="bClose" class="xs" aria-label="Panelni yopish">✕</button>
+  </div>
+  <aside class="p" id="L" aria-label="Holat va tuzilma"></aside>
+  <aside class="p" id="R" aria-label="Monitoring va ogohlantirishlar"></aside>
+</div>
+<div class="p sres" id="searchRes" hidden></div>
+
+<footer class="foot" id="foot">
+  <div id="chips" class="chips" role="group" aria-label="Muassasa turlari (filtr)"></div>
+  <div id="legend" class="lg"></div>
+  <div class="nt">Muassasalar hududi bo‘yicha joylashtirilgan (aniq geokoordinata emas) · Chegaralar: geoBoundaries, CC BY 4.0</div>
+</footer>
+<button id="bPan" class="pan" type="button" aria-expanded="false" aria-controls="sheet">Ko‘rsatkichlar</button>
+
+<div id="tip" role="tooltip"></div>
+<div id="sr" class="sr" role="status" aria-live="polite"></div>
+<div id="busy" class="busy" role="status">Ma’lumotlar yuklanmoqda…</div>
+<div id="fatal" class="fatal" role="alert" hidden></div>
+
+<script src="/rahbariyat/assets/three.min.js"></script>
+<script src="/rahbariyat/assets/geo3d.js"></script>
+<script src="/rahbariyat/assets/map3d-core.js"></script>
+<script src="/rahbariyat/assets/dash-view.js"></script>
+<script src="/rahbariyat/assets/xarita3d.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b2f59">
+  <title>Buxoro SSB — DMED integratsiya</title>
+  <link rel="stylesheet" href="/dmed.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <a class="back" href="/">← Bosh dashboard</a>
+      <h1>DMED va Ona-bola integratsiya markazi</h1>
+      <p>DMED Superset dashboardlari va Ona-bola registriga yagona kirish oynasi.</p>
+    </div>
+    <div class="security">🔒 Pasport/JShShIR ma'lumotlari bu saytga kiritilmaydi</div>
+  </header>
+
+  <main>
+    <section class="notice">
+      <strong>Muhim:</strong> DMED OneID/JShShIR orqali autentifikatsiya qilgani uchun bu sahifa sizning DMED parolingizni saqlamaydi. Avval “DMEDga kirish” tugmasi orqali o‘z brauzeringizda tizimga kiring, keyin kerakli dashboardni oching. Agar DMED iframe'ga ruxsat bersa, “Ichida ko‘rish” orqali shu sahifada ham ko‘rinadi.
+    </section>
+
+    <div class="actions">
+      <a class="btn primary" href="https://bi.dmed.uz/superset/welcome/" target="_blank" rel="noopener">DMEDga kirish ↗</a>
+      <a class="btn" href="https://ona-bola-registry.vercel.app/#/dashboard" target="_blank" rel="noopener">Ona-bola registri ↗</a>
+      <button id="openAll" class="btn">Barcha DMED dashboardlarini ochish</button>
+    </div>
+
+    <section class="grid" id="cards"></section>
+
+    <section class="viewer" id="viewer" hidden>
+      <div class="viewer-head">
+        <div>
+          <h2 id="viewerTitle">Dashboard</h2>
+          <p id="viewerNote">DMED sessiyasi talab qilinadi.</p>
+        </div>
+        <div class="viewer-actions">
+          <a id="viewerExternal" class="btn primary" target="_blank" rel="noopener">Alohida oynada ochish ↗</a>
+          <button id="closeViewer" class="btn">Yopish</button>
+        </div>
+      </div>
+      <iframe id="frame" title="DMED dashboard" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      <div class="frame-help">Agar yuqoridagi oynada DMED ko‘rinmasa, server iframe orqali ko‘rsatishni cheklagan bo‘lishi mumkin. Bunda “Alohida oynada ochish” tugmasidan foydalaning.</div>
+    </section>
+  </main>
+
+  <script src="/dmed.js" defer></script>
+</body>
+</html>
