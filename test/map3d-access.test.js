@@ -168,6 +168,10 @@ test('the nav link is hidden by default and only revealed for leadership',()=>{
   assert.match(index,/id="map3dNav"[^>]*\bhidden\b/);
   assert.match(nav,/role==='leadership'/);
   assert.ok(!/map3dNav[^;\n]*role==='admin'/.test(nav));
-  const docker=fs.readFileSync(path.join(__dirname,'..','Dockerfile'),'utf8');
-  assert.ok(docker.indexOf('COPY private ./private')>0&&docker.indexOf('COPY private ./private')<docker.indexOf('RUN npm test'));
+  // Dockerfile image ichiga nusxalanmaydi, shuning uchun bu tekshiruv faqat repo/CI da ishlaydi (build paytida o'tkazib yuboriladi)
+  const dockerPath=path.join(__dirname,'..','Dockerfile');
+  if(fs.existsSync(dockerPath)){
+    const docker=fs.readFileSync(dockerPath,'utf8');
+    assert.ok(docker.indexOf('COPY private ./private')>0&&docker.indexOf('COPY private ./private')<docker.indexOf('RUN npm test'),'private papka npm test dan oldin nusxalanishi kerak');
+  }
 });
